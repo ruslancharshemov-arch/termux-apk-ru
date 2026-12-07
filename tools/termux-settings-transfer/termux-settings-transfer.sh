@@ -95,7 +95,7 @@ restore() {
     (cd "$(dirname "$archive")" && sha256sum -c "$(basename "$checksum_file")") || die "Контрольная сумма не совпала."
 
     WORK_DIR="$(mktemp -d "$TMPDIR/termux-ru-restore.XXXXXX")"
-    mkdir -p "$WORK_DIR/unpacked" "$WORK_DIR/current"
+    mkdir -p "$WORK_DIR/unpacked/.termux" "$WORK_DIR/current"
     tar -tzf "$archive" > "$WORK_DIR/archive-list.txt"
 
     # Reject unexpected paths and files. Extraction is limited to this allow-list.
@@ -110,7 +110,20 @@ restore() {
         esac
     done < "$WORK_DIR/archive-list.txt"
 
-    tar -xzf "$archive" -C "$WORK_DIR/unpacked"
+    # Extract only allow-listed regular-file members to stdout; never unpack archive paths.
+    local member
+    for member in ./manifest.txt ./.termux/termux.properties ./.termux/colors.properties ./.termux/font.ttf; do
+        if grep -Fxq "$member" "$WORK_DIR/archive-list.txt"; then
+            [ "$(grep -Fxc "$member" "$WORK_DIR/archive-list.txt")" -eq 1 ] || die "В архиве повторяется путь '$member'."
+            case "$member" in
+                ./manifest.txt) tar -xOzf "$archive" "$member" > "$WORK_DIR/unpacked/manifest.txt" ;;
+                ./.termux/*) 
+                    local filename="${member##*/}"
+                    tar -xOzf "$archive" "$member" > "$WORK_DIR/unpacked/.termux/$filename"
+                    ;;
+            esac
+        fi
+    done
     [ -f "$WORK_DIR/unpacked/manifest.txt" ] || die "В архиве отсутствует manifest.txt."
     grep -q '^format=termux-ru-settings-backup$' "$WORK_DIR/unpacked/manifest.txt" || die "Неверный формат архива."
     grep -q '^schema_version=1$' "$WORK_DIR/unpacked/manifest.txt" || die "Версия архива не поддерживается."
