@@ -80,7 +80,11 @@ restore() {
     local archive="${1:-}"
     if [ -z "$archive" ]; then
         printf '\nНайденные резервные копии:\n'
-        find "$BACKUP_DIR" -maxdepth 1 -type f -name 'termux-settings-*.tar.gz' -printf '%f\n' 2>/dev/null | sort
+        if [ -d "$BACKUP_DIR" ]; then
+            for item in "$BACKUP_DIR"/termux-settings-*.tar.gz; do
+                [ -f "$item" ] && basename "$item"
+            done | sort
+        fi
         printf '\nВведите полный путь к архиву: '
         IFS= read -r archive
     fi
