@@ -326,7 +326,7 @@ public final class TermuxPropertyConstants {
     /** Defines the key for extra keys */
     public static final String KEY_EXTRA_KEYS =  "extra-keys"; // Default: "extra-keys"
     //public static final String DEFAULT_IVALUE_EXTRA_KEYS = "[[ESC, TAB, CTRL, ALT, {key: '-', popup: '|'}, DOWN, UP]]"; // Single row
-    public static final String DEFAULT_IVALUE_EXTRA_KEYS = "[['ESC','/','-','HOME','UP','|','PGUP','PASTE'], ['TAB','CTRL','ALT','LEFT','DOWN','RIGHT','PGDN','ENTER'], [{macro: 'CTRL c', display: 'C'}, {macro: 'CTRL o', display: 'O'}, {macro: 'CTRL b', display: 'B'}, {macro: 'CTRL x', display: 'X'}]]"; // Three rows; C/O/B/X send Ctrl+C, Ctrl+O, Ctrl+B and Ctrl+X
+    public static final String DEFAULT_IVALUE_EXTRA_KEYS = "[['ESC','/','-','HOME','UP','|','PGUP',{key: 'PASTE', display: 'ВСТАВИТЬ'}], ['TAB','CTRL','ALT','LEFT','DOWN','RIGHT','PGDN',{key: 'ENTER', display: 'ВВОД'}], [{macro: 'CTRL c', display: 'C'}, {macro: 'CTRL o', display: 'O'}, {macro: 'CTRL b', display: 'B'}, {macro: 'CTRL x', display: 'X'}]]"; // Three rows with Russian labels for Paste and Enter
 
     /** Defines the key for extra keys style */
     public static final String KEY_EXTRA_KEYS_STYLE =  "extra-keys-style"; // Default: "extra-keys-style"
