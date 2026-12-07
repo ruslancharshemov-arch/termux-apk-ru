@@ -98,7 +98,7 @@ restore() {
     local entry
     while IFS= read -r entry; do
         case "$entry" in
-            ./manifest.txt|.manifest.txt|./.termux/termux.properties|./.termux/colors.properties|./.termux/font.ttf|./.termux)
+            ./|./.termux/|./manifest.txt|.manifest.txt|./.termux/termux.properties|./.termux/colors.properties|./.termux/font.ttf|./.termux)
                 ;;
             *)
                 die "Архив содержит неизвестный путь '$entry'. Восстановление отменено."
@@ -126,6 +126,13 @@ restore() {
     # Preserve a rollback copy before changing anything.
     if [ "$(find "$WORK_DIR/current" -maxdepth 1 -type f | wc -l)" -gt 0 ]; then
         local rollback="$BACKUP_DIR/before-restore-$(date '+%Y%m%d-%H%M%S').tar.gz"
+        mkdir -p "$WORK_DIR/current/.termux"
+        for f in termux.properties colors.properties font.ttf; do
+            if [ -f "$WORK_DIR/current/$f" ]; then
+                cp -p "$WORK_DIR/current/$f" "$WORK_DIR/current/.termux/$f"
+                rm "$WORK_DIR/current/$f"
+            fi
+        done
         tar -czf "$rollback" -C "$WORK_DIR/current" .
         (cd "$BACKUP_DIR" && sha256sum "$(basename "$rollback")" > "$(basename "$rollback").sha256")
         say "Текущие файлы сохранены отдельно: $rollback"
