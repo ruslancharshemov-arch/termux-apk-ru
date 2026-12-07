@@ -288,3 +288,16 @@ Commit messages **must** use the [Conventional Commits](https://www.conventional
 
 [<img alt="Cloudflare" width="25%" src="site/assets/sponsors/cloudflare.png" />](https://www.cloudflare.com)  
 *[Cloudflare](https://www.cloudflare.com) ([1](https://packages-cf.termux.dev))*
+
+
+---
+
+## Termux RU — русскоязычные настройки и перенос
+
+В этой ветке разрабатывается дополнительный набор инструментов для русскоязычной настройки Termux и безопасного переноса выбранных конфигураций между Android-устройствами.
+
+- [Перенос настроек: прототип 0.1.0](docs/TERMUX_RU_SETTINGS_TRANSFER_RU.md)
+- [Профили дополнительной клавиатуры](docs/EXTRA_KEYS_PROFILES_RU.md)
+- Скрипт резервирования и восстановления: `tools/termux-settings-transfer/termux-settings-transfer.sh`
+
+**Важно:** текущий прототип переносит только выбранные файлы из `~/.termux/`. Он не русифицирует основной интерфейс APK, не переносит Debian/пакеты и не изменяет настройки системной клавиатуры Android. Полная русификация интерфейса потребует отдельной сборки приложения; установка поверх существующей версии зависит от совместимости подписи APK.
