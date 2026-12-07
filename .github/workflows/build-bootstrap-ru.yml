@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 360
     steps:
       - name: Checkout Termux RU project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout Termux packages source
         run: |
