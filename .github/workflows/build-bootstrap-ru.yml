@@ -1,0 +1,54 @@
+name: Build Termux RU Bootstrap
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout Termux RU project
+        uses: actions/checkout@v4
+
+      - name: Checkout Termux packages source
+        run: |
+          git clone https://github.com/termux/termux-packages.git termux-packages
+          git -C termux-packages checkout b3d37e7798929864e37ea773c091e63bfde35ceb
+
+      - name: Set dedicated RU package path
+        working-directory: termux-packages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("scripts/properties.sh")
+          text = path.read_text()
+          old = 'TERMUX_APP__PACKAGE_NAME="com.termux"'
+          new = 'TERMUX_APP__PACKAGE_NAME="com.termux.ru"'
+          count = text.count(old)
+          if count != 1:
+              raise SystemExit(f"Expected exactly one package-name setting, found {count}")
+          path.write_text(text.replace(old, new))
+          print("Bootstrap target:", new)
+          PY
+
+      - name: Build ARM64 bootstrap for Termux RU
+        working-directory: termux-packages
+        run: |
+          ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64
+          test -s bootstrap-aarch64.zip
+          sha256sum bootstrap-aarch64.zip | tee bootstrap-aarch64.sha256
+          unzip -t bootstrap-aarch64.zip
+
+      - name: Upload custom ARM64 bootstrap
+        uses: actions/upload-artifact@v4
+        with:
+          name: termux-ru-bootstrap-aarch64
+          path: |
+            termux-packages/bootstrap-aarch64.zip
+            termux-packages/bootstrap-aarch64.sha256
+          if-no-files-found: error
+          retention-days: 30
