@@ -1,114 +1,133 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!DOCTYPE resources [
-    <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
-    <!ENTITY TERMUX_APP_NAME "Termux">
-    <!ENTITY TERMUX_API_APP_NAME "Termux:API">
-    <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
-    <!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float">
-    <!ENTITY TERMUX_STYLING_APP_NAME "Termux:Styling">
-    <!ENTITY TERMUX_TASKER_APP_NAME "Termux:Tasker">
-    <!ENTITY TERMUX_WIDGET_APP_NAME "Termux:Widget">
-    ]>
-
 <resources>
+    <!-- Название и разрешения -->
+    <string name="application_name">Termux RU</string>
+    <string name="shared_user_label">Пользователь Termux</string>
+    <string name="permission_run_command_label">Выполнение команд в среде Termux</string>
+    <string name="permission_run_command_description">Выполнение произвольных команд в среде Termux и доступ к файлам</string>
 
-    <!-- ===== Меню терминала ===== -->
-    <string name="action_new_session">Новая сессия</string>
-    <string name="title_rename_session">Задать имя сессии</string>
-    <string name="action_rename_session_confirm">Задать</string>
-    <string name="action_select_url">Выбрать URL</string>
-    <string name="action_share_transcript">Поделиться протоколом</string>
-    <string name="action_share_selected_text">Поделиться выделенным</string>
-    <string name="action_autofill_username">Автозаполнение логина</string>
-    <string name="action_autofill_password">Автозаполнение пароля</string>
-    <string name="action_reset_terminal">Сброс</string>
-    <string name="action_kill_process">Завершить процесс (%d)</string>
-    <string name="title_confirm_kill_process">Действительно завершить сессию?</string>
-    <string name="action_style_terminal">Стиль</string>
-    <string name="action_toggle_keep_screen_on">Не выключать экран</string>
-    <string name="action_open_help">Справка</string>
-    <string name="action_open_settings">Настройки</string>
-    <string name="action_report_issue">Сообщить о проблеме</string>
+    <!-- Установка Bootstrap -->
+    <string name="bootstrap_installer_body">Установка базовых пакетов…</string>
+    <string name="bootstrap_error_title">Не удалось установить базовую систему</string>
+    <string name="bootstrap_error_body">Не удалось установить базовые пакеты Termux.</string>
+    <string name="bootstrap_error_abort">Отмена</string>
+    <string name="bootstrap_error_try_again">Повторить</string>
+    <string name="bootstrap_error_not_primary_user_message">Termux может работать только от имени основного пользователя устройства.\nПути к исполняемым файлам Bootstrap жёстко привязаны к $PREFIX. Установить их можно только по пути:\n%1$s.</string>
+    <string name="bootstrap_error_installed_on_portable_sd">Termux нельзя устанавливать на переносную, внешнюю или съёмную SD-карту.\nПути к исполняемым файлам Bootstrap жёстко привязаны к $PREFIX. Установить их можно только по пути:\n%1$s.</string>
 
-    <!-- ===== Экран настроек ===== -->
-    <string name="title_activity_termux_settings">&TERMUX_APP_NAME;: настройки</string>
-    <string name="termux_preferences_title">&TERMUX_APP_NAME;</string>
-    <string name="termux_preferences_summary">Настройки приложения &TERMUX_APP_NAME;</string>
-
-    <string name="termux_debugging_preferences_title">Отладка</string>
-    <string name="termux_debugging_preferences_summary">Параметры отладки</string>
-
-    <string name="termux_terminal_io_preferences_title">Терминальный ввод-вывод</string>
-    <string name="termux_terminal_io_preferences_summary">Параметры терминального ввода-вывода</string>
-
-    <string name="termux_terminal_view_preferences_title">Отображение терминала</string>
-    <string name="termux_terminal_view_preferences_summary">Параметры отображения терминала</string>
-
-    <string name="termux_api_preferences_title">&TERMUX_API_APP_NAME;</string>
-    <string name="termux_api_preferences_summary">Настройки приложения &TERMUX_API_APP_NAME;</string>
-
-    <string name="termux_float_preferences_title">&TERMUX_FLOAT_APP_NAME;</string>
-    <string name="termux_float_preferences_summary">Настройки приложения &TERMUX_FLOAT_APP_NAME;</string>
-
-    <string name="termux_tasker_preferences_title">&TERMUX_TASKER_APP_NAME;</string>
-    <string name="termux_tasker_preferences_summary">Настройки приложения &TERMUX_TASKER_APP_NAME;</string>
-
-    <string name="termux_widget_preferences_title">&TERMUX_WIDGET_APP_NAME;</string>
-    <string name="termux_widget_preferences_summary">Настройки приложения &TERMUX_WIDGET_APP_NAME;</string>
-
-    <!-- ===== Боковая панель и ярлыки ===== -->
-    <string name="action_new_session_failsafe">Безопасный режим</string>
-    <string name="title_max_terminals_reached">Достигнут максимум терминалов</string>
-    <string name="msg_max_terminals_reached">Закройте существующие перед созданием новых.</string>
-
-    <string name="title_create_named_session">Новая именованная сессия</string>
+    <!-- Сеансы и панель терминала -->
+    <string name="action_new_session">Новый сеанс</string>
+    <string name="action_new_session_failsafe">Аварийный режим</string>
+    <string name="title_max_terminals_reached">Достигнут предел сеансов</string>
+    <string name="msg_max_terminals_reached">Закройте один из открытых сеансов, чтобы создать новый.</string>
+    <string name="title_rename_session">Имя сеанса</string>
+    <string name="action_rename_session_confirm">Сохранить</string>
+    <string name="title_create_named_session">Создать именованный сеанс</string>
     <string name="action_create_named_session_confirm">Создать</string>
-
     <string name="action_toggle_soft_keyboard">Клавиатура</string>
-
     <string name="msg_enabling_terminal_toolbar">Включение панели терминала</string>
     <string name="msg_disabling_terminal_toolbar">Отключение панели терминала</string>
 
-    <!-- ===== Всплывающее окно терминала ===== -->
-    <string name="title_select_url_dialog">Коснитесь URL для копирования или удерживайте для открытия</string>
-    <string name="title_select_url_none_found">В терминале не найдено URL.</string>
-    <string name="msg_select_url_copied_to_clipboard">URL скопирован в буфер обмена</string>
-
-    <string name="title_share_transcript">Протокол терминала</string>
-    <string name="title_share_transcript_with">Отправить протокол:</string>
-
+    <!-- Контекстное меню терминала -->
+    <string name="action_select_url">Выбрать ссылку</string>
+    <string name="title_select_url_dialog">Нажмите на ссылку, чтобы скопировать её, или удерживайте, чтобы открыть</string>
+    <string name="title_select_url_none_found">В терминале ссылки не найдены.</string>
+    <string name="msg_select_url_copied_to_clipboard">Ссылка скопирована в буфер обмена</string>
+    <string name="action_share_transcript">Поделиться журналом терминала</string>
+    <string name="title_share_transcript">Журнал терминала</string>
+    <string name="title_share_transcript_with">Отправить журнал:</string>
+    <string name="action_share_selected_text">Поделиться выделенным текстом</string>
     <string name="title_share_selected_text">Текст терминала</string>
     <string name="title_share_selected_text_with">Отправить выделенный текст:</string>
-
+    <string name="action_autofill_username">Подставить имя пользователя</string>
+    <string name="action_autofill_password">Подставить пароль</string>
+    <string name="action_reset_terminal">Сбросить</string>
     <string name="msg_terminal_reset">Терминал сброшен</string>
-
-    <string name="msg_generating_report">Формирование отчёта</string>
-    <string name="msg_add_termux_debug_info">Добавить отладочную информацию Termux в отчёт?</string>
-
-    <string name="error_styling_not_installed">Плагин &TERMUX_STYLING_APP_NAME; не установлен.</string>
+    <string name="action_kill_process">Завершить процесс (%d)</string>
+    <string name="title_confirm_kill_process">Действительно завершить этот сеанс?</string>
+    <string name="action_style_terminal">Оформление</string>
+    <string name="action_toggle_keep_screen_on">Не выключать экран</string>
+    <string name="action_open_help">Справка</string>
+    <string name="action_open_settings">Настройки</string>
+    <string name="action_report_issue">Сообщить об ошибке</string>
+    <string name="msg_generating_report">Подготовка отчёта</string>
+    <string name="msg_add_termux_debug_info">Добавить диагностические данные Termux в отчёт?</string>
+    <string name="error_styling_not_installed">Плагин Termux:Styling не установлен.</string>
     <string name="action_styling_install">Установить</string>
 
-    <!-- ===== Уведомления Termux ===== -->
+    <!-- Уведомления -->
     <string name="notification_action_exit">Выход</string>
-    <string name="notification_action_wake_lock">Захватить wakelock</string>
-    <string name="notification_action_wake_unlock">Освободить wakelock</string>
+    <string name="notification_action_wake_lock">Запретить переход в сон</string>
+    <string name="notification_action_wake_unlock">Разрешить переход в сон</string>
 
-    <string name="bootstrap_error_title">Не удалось установить</string>
-    <string name="bootstrap_error_body">Не удалось установить &TERMUX_APP_NAME;. Проверьте подключение к интернету и повторите.</string>
-    <string name="bootstrap_error_abort">Прервать</string>
-    <string name="bootstrap_error_try_again">Повторить</string>
-    <string name="bootstrap_error_not_primary_user_message">&TERMUX_APP_NAME; может работать только у основного пользователя устройства.</string>
-    <string name="about_preference_title">О приложении</string>
-    <string name="donate_preference_title">Поддержать</string>
-    <string name="bootstrap_installer_body">Установка пакетов bootstrap…</string>
+    <!-- Службы Termux -->
+    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">Для запуска сеансов терминала в фоновом режиме на Android 10 и новее Termux требуется разрешение «Поверх других окон». Выдайте его в настройках: Приложения → Termux → Дополнительно.</string>
+    <string name="error_termux_service_invalid_execution_command_runner">Недопустимый исполнитель команды для TermuxService: `%1$s`</string>
+    <string name="error_termux_service_unsupported_execution_command_runner">Неподдерживаемый исполнитель команды для TermuxService: `%1$s`</string>
+    <string name="error_termux_service_unsupported_execution_command_shell_create_mode">Неподдерживаемый режим создания оболочки для TermuxService: `%1$s`</string>
+    <string name="error_termux_service_execution_command_shell_name_unset">Не задано имя оболочки, но передан режим её создания `%1$s`</string>
+
+    <!-- Служба выполнения команд -->
+    <string name="error_run_command_service_invalid_intent_action">Недопустимое действие Intent для RunCommandService: `%1$s`</string>
+    <string name="error_run_command_service_invalid_execution_command_runner">Недопустимый исполнитель команды для RunCommandService: `%1$s`</string>
+    <string name="error_run_command_service_mandatory_extra_missing">Отсутствует обязательный параметр: «%1$s»</string>
+    <string name="error_run_command_service_api_help">Информация об использовании RUN_COMMAND Intent: %1$s</string>
+
+    <!-- Получение файлов -->
+    <string name="title_file_received">Сохранить файл в ~/downloads/</string>
     <string name="action_file_received_edit">Изменить</string>
-    <string name="action_file_received_open_directory">Открыть каталог</string>
+    <string name="action_file_received_open_directory">Открыть папку</string>
+
+    <!-- Общие сообщения -->
+    <string name="error_termux_service_start_failed_general">Не удалось запустить TermuxService. Подробности ошибки смотрите в журнале logcat.</string>
+    <string name="error_termux_service_start_failed_bg">Не удалось запустить TermuxService в фоновом режиме из-за ограничений Android.</string>
+
+    <!-- Настройки -->
+    <string name="title_activity_termux_settings">Настройки Termux</string>
+    <string name="termux_preferences_title">Termux</string>
+    <string name="termux_preferences_summary">Настройки приложения Termux</string>
+    <string name="termux_debugging_preferences_title">Отладка</string>
+    <string name="termux_debugging_preferences_summary">Параметры отладки</string>
+    <string name="termux_logging_header">Журналирование</string>
+    <string name="termux_log_level_title">Уровень журналирования</string>
+    <string name="termux_terminal_view_key_logging_enabled_title">Журналирование клавиш терминала</string>
+    <string name="termux_terminal_view_key_logging_enabled_off">Действия с клавишами терминала не будут записываться в журнал. (По умолчанию)</string>
+    <string name="termux_terminal_view_key_logging_enabled_on">Действия с клавишами терминала будут записываться в logcat. Объём записей очень велик; обычно эту функцию следует отключать, иначе возможны проблемы с производительностью.</string>
+    <string name="termux_plugin_error_notifications_enabled_title">Уведомления об ошибках плагинов</string>
+    <string name="termux_plugin_error_notifications_enabled_off">Не показывать всплывающие сообщения и уведомления об ошибках плагинов.</string>
+    <string name="termux_plugin_error_notifications_enabled_on">Показывать всплывающие сообщения и уведомления об ошибках плагинов. (По умолчанию)</string>
+    <string name="termux_crash_report_notifications_enabled_title">Уведомления об аварийных завершениях</string>
+    <string name="termux_crash_report_notifications_enabled_off">Не показывать уведомления об отчётах о сбоях.</string>
+    <string name="termux_crash_report_notifications_enabled_on">Показывать уведомления об отчётах о сбоях. (По умолчанию)</string>
+
+    <!-- Ввод и клавиатура -->
+    <string name="termux_terminal_io_preferences_title">Ввод и вывод терминала</string>
+    <string name="termux_terminal_io_preferences_summary">Настройки ввода и вывода терминала</string>
     <string name="termux_keyboard_header">Клавиатура</string>
     <string name="termux_soft_keyboard_enabled_title">Экранная клавиатура</string>
-    <string name="termux_soft_keyboard_enabled_on">Экранная клавиатура будет включена. (По умолчанию)</string>
     <string name="termux_soft_keyboard_enabled_off">Экранная клавиатура будет отключена.</string>
-    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_title">Только при отсутствии аппаратной клавиатуры</string>
-    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_on">Экранная клавиатура будет включена, только если аппаратная клавиатура не подключена.</string>
-    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_off">Экранная клавиатура будет включена, даже если аппаратная клавиатура подключена. (По умолчанию)</string>
+    <string name="termux_soft_keyboard_enabled_on">Экранная клавиатура будет включена. (По умолчанию)</string>
+    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_title">Экранная клавиатура только без физической клавиатуры</string>
+    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_off">Экранная клавиатура будет включена, даже если подключена физическая клавиатура. (По умолчанию)</string>
+    <string name="termux_soft_keyboard_enabled_only_if_no_hardware_on">Экранная клавиатура будет включаться только при отсутствии физической клавиатуры.</string>
+
+    <!-- Отображение терминала -->
+    <string name="termux_terminal_view_preferences_title">Окно терминала</string>
+    <string name="termux_terminal_view_preferences_summary">Настройки отображения терминала</string>
+    <string name="termux_terminal_view_view_header">Отображение</string>
+    <string name="termux_terminal_view_terminal_margin_adjustment_title">Корректировка отступов терминала</string>
+    <string name="termux_terminal_view_terminal_margin_adjustment_off">Корректировка отступов терминала будет отключена.</string>
+    <string name="termux_terminal_view_terminal_margin_adjustment_on">Корректировка отступов терминала будет включена. Она может помочь устранить проблему, при которой экранная клавиатура перекрывает дополнительные клавиши или часть окна терминала. Если экран начинает мерцать, отключите эту функцию. (По умолчанию)</string>
+
+    <!-- Настройки плагинов -->
+    <string name="termux_api_preferences_title">Termux:API</string>
+    <string name="termux_api_preferences_summary">Настройки приложения Termux:API</string>
+    <string name="termux_float_preferences_title">Termux:Float</string>
+    <string name="termux_float_preferences_summary">Настройки приложения Termux:Float</string>
+    <string name="termux_tasker_preferences_title">Termux:Tasker</string>
+    <string name="termux_tasker_preferences_summary">Настройки приложения Termux:Tasker</string>
+    <string name="termux_widget_preferences_title">Termux:Widget</string>
+    <string name="termux_widget_preferences_summary">Настройки приложения Termux:Widget</string>
+    <string name="about_preference_title">О приложении</string>
+    <string name="donate_preference_title">Поддержать проект</string>
 </resources>
