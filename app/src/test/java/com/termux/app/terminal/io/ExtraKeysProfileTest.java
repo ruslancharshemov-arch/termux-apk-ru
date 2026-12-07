@@ -28,7 +28,7 @@ public class ExtraKeysProfileTest {
         try {
             ExtraKeysProfile.fromJson("{\"format\":\"termux-extra-keys-profile\","
                 + "\"schemaVersion\":99,\"name\":\"X\",\"style\":\"default\","
-                + "\"keys\":\"[[\\\"ESC\\\"]]\\"}");
+                + "\"keys\":\"[]\"}");
             fail("Unsupported schema version must be rejected");
         } catch (JSONException expected) {
             // Expected: profiles from a future incompatible schema must not be applied.
